@@ -2,7 +2,7 @@
 
 Nguồn: `schema.csv` (lời dẫn câu hỏi) và `results.csv` (các giá trị thực tế, đếm trên toàn bộ 49.191 dòng, chưa lọc). Cột 1 là `ResponseId` (không nằm trong tài liệu này). Số thứ tự là vị trí cột trong `results.csv`.
 
-**Cách đọc:** *chọn một* = mỗi dòng có đúng 1 giá trị; *chọn nhiều* = ô chứa nhiều lựa chọn nối bằng `;`; *xếp hạng* = giá trị là thứ hạng (1 = quan trọng nhất); *văn bản tự do* = người trả lời tự gõ. Ô trống (NaN) nghĩa là không trả lời hoặc không được hỏi câu đó. Giá trị liệt kê theo thứ tự từ nhiều đến ít người chọn (trừ các cột có thứ tự tự nhiên như tuổi, quy mô công ty). Các giá trị giữ nguyên tiếng Anh để khớp với dữ liệu khi code.
+**Cách đọc:** _chọn một_ = mỗi dòng có đúng 1 giá trị; _chọn nhiều_ = ô chứa nhiều lựa chọn nối bằng `;`; _xếp hạng_ = giá trị là thứ hạng (1 = quan trọng nhất); _văn bản tự do_ = người trả lời tự gõ. Ô trống (NaN) nghĩa là không trả lời hoặc không được hỏi câu đó. Giá trị liệt kê theo thứ tự từ nhiều đến ít người chọn (trừ các cột có thứ tự tự nhiên như tuổi, quy mô công ty). Các giá trị giữ nguyên tiếng Anh để khớp với dữ liệu khi code.
 
 > `schema.csv` **không có** lời dẫn cho các cột `*HaveWorkedWith`, `*WantToWorkWith`, `*Admired` (cột 66–68, 72–74, 78–80, 84–86). Phần giải thích các cột này dựa trên tên cột và lời dẫn của cột `*Choice` / `*Entry` cùng nhóm, đã được kiểm tra bằng dữ liệu (xem từng mục).
 
@@ -212,7 +212,7 @@ Nguồn: `schema.csv` (lời dẫn câu hỏi) và `results.csv` (các giá tr�
 ### 17. `PurchaseInfluence` — Mức ảnh hưởng tới việc mua công nghệ
 
 - **Lời dẫn (schema):** "Have you influenced or endorsed a new technology purchase at your organization or sole proprietor job in the past year?"
-  - Dịch: Trong năm qua bạn có tác động hoặc ủng hộ việc mua một công nghệ mới ở tổ chức (hoặc công việc tự kinh doanh) của mình không?
+  - Dịch: Trong năm qua, bạn có tác động hoặc ủng hộ việc công ty mua/dùng một công nghệ mới không?
 - **Kiểu:** chọn **một** đáp án · **5 giá trị**
 - **Các giá trị:**
   1. `No` — Không
@@ -244,18 +244,18 @@ Nguồn: `schema.csv` (lời dẫn câu hỏi) và `results.csv` (các giá tr�
 - **Số dòng có trả lời:** 35.975
 - **Lưu ý:** Schema chỉ liệt kê 10 mục nhưng thứ hạng quan sát được lên tới 14, nghĩa là danh sách gốc có nhiều mục hơn số cột trong file. Ở `TechEndorse_13` (mục "Khác"), hầu hết người trả lời để nguyên thứ hạng 10, nên mục này gần như không mang thông tin.
 
-| # | Cột | Mục được xếp hạng (EN) | Tiếng Việt |
-|---|---|---|---|
-| 19 | `TechEndorse_1` | AI integration or AI Agent capabilities | Tích hợp AI / AI Agent |
-| 20 | `TechEndorse_2` | Easy-to-use API | API dễ dùng |
-| 21 | `TechEndorse_3` | Robust and complete API | API đầy đủ, mạnh |
-| 22 | `TechEndorse_4` | Customizable and manageable codebase | Mã nguồn dễ tùy chỉnh, dễ quản lý |
-| 23 | `TechEndorse_5` | Reputation for quality | Uy tín về chất lượng |
-| 24 | `TechEndorse_6` | Connected to an open-source project | Gắn với dự án mã nguồn mở |
-| 25 | `TechEndorse_7` | Good brand and public image | Thương hiệu và hình ảnh tốt |
-| 26 | `TechEndorse_8` | Reliability and low latency | Độ tin cậy và độ trễ thấp |
-| 27 | `TechEndorse_9` | Costs are manageable | Chi phí hợp lý |
-| 28 | `TechEndorse_13` | Other (please specify): | Lý do khác |
+| #   | Cột              | Mục được xếp hạng (EN)                  | Tiếng Việt                        |
+| --- | ---------------- | --------------------------------------- | --------------------------------- |
+| 19  | `TechEndorse_1`  | AI integration or AI Agent capabilities | Tích hợp AI / AI Agent            |
+| 20  | `TechEndorse_2`  | Easy-to-use API                         | API dễ dùng                       |
+| 21  | `TechEndorse_3`  | Robust and complete API                 | API đầy đủ, mạnh                  |
+| 22  | `TechEndorse_4`  | Customizable and manageable codebase    | Mã nguồn dễ tùy chỉnh, dễ quản lý |
+| 23  | `TechEndorse_5`  | Reputation for quality                  | Uy tín về chất lượng              |
+| 24  | `TechEndorse_6`  | Connected to an open-source project     | Gắn với dự án mã nguồn mở         |
+| 25  | `TechEndorse_7`  | Good brand and public image             | Thương hiệu và hình ảnh tốt       |
+| 26  | `TechEndorse_8`  | Reliability and low latency             | Độ tin cậy và độ trễ thấp         |
+| 27  | `TechEndorse_9`  | Costs are manageable                    | Chi phí hợp lý                    |
+| 28  | `TechEndorse_13` | Other (please specify):                 | Lý do khác                        |
 
 ### 29. `TechEndorse_13_TEXT` — Nội dung gõ tay cho mục "Khác" của TechEndorse
 
@@ -273,18 +273,18 @@ Nguồn: `schema.csv` (lời dẫn câu hỏi) và `results.csv` (các giá tr�
 - **Số dòng có trả lời:** 34.259
 - **Lưu ý:** Schema liệt kê 10 mục nhưng thứ hạng quan sát được lên tới 15–16, nên danh sách gốc dài hơn số cột trong file. Cột `TechOppose_15` ("Khác") cũng hầu hết bị để nguyên hạng 10. Tên cột không liên tục (1, 2, 3, 5, 7, ...) vì các mã mục bị lược bớt.
 
-| # | Cột | Mục được xếp hạng (EN) | Tiếng Việt |
-|---|---|---|---|
-| 30 | `TechOppose_1` | Lack of AI or AI agents | Thiếu AI / AI agent |
-| 31 | `TechOppose_2` | Poor usability | Khó sử dụng |
-| 32 | `TechOppose_3` | Lack of or sub-par API | API thiếu hoặc kém |
-| 33 | `TechOppose_5` | Inefficient or time-costly | Kém hiệu quả, tốn thời gian |
-| 34 | `TechOppose_7` | Prohibitive pricing | Giá quá cao |
-| 35 | `TechOppose_9` | Security or privacy concerns | Lo ngại bảo mật / riêng tư |
-| 36 | `TechOppose_11` | Availability of better alternatives | Có lựa chọn thay thế tốt hơn |
-| 37 | `TechOppose_13` | Outdated or obsolete technology or features | Công nghệ / tính năng lỗi thời |
-| 38 | `TechOppose_16` | Ethical concerns | Lo ngại đạo đức |
-| 39 | `TechOppose_15` | Other (please specify): | Lý do khác |
+| #   | Cột             | Mục được xếp hạng (EN)                      | Tiếng Việt                     |
+| --- | --------------- | ------------------------------------------- | ------------------------------ |
+| 30  | `TechOppose_1`  | Lack of AI or AI agents                     | Thiếu AI / AI agent            |
+| 31  | `TechOppose_2`  | Poor usability                              | Khó sử dụng                    |
+| 32  | `TechOppose_3`  | Lack of or sub-par API                      | API thiếu hoặc kém             |
+| 33  | `TechOppose_5`  | Inefficient or time-costly                  | Kém hiệu quả, tốn thời gian    |
+| 34  | `TechOppose_7`  | Prohibitive pricing                         | Giá quá cao                    |
+| 35  | `TechOppose_9`  | Security or privacy concerns                | Lo ngại bảo mật / riêng tư     |
+| 36  | `TechOppose_11` | Availability of better alternatives         | Có lựa chọn thay thế tốt hơn   |
+| 37  | `TechOppose_13` | Outdated or obsolete technology or features | Công nghệ / tính năng lỗi thời |
+| 38  | `TechOppose_16` | Ethical concerns                            | Lo ngại đạo đức                |
+| 39  | `TechOppose_15` | Other (please specify):                     | Lý do khác                     |
 
 ### 40. `TechOppose_15_TEXT` — Nội dung gõ tay cho mục "Khác" của TechOppose
 
@@ -314,23 +314,23 @@ Nguồn: `schema.csv` (lời dẫn câu hỏi) và `results.csv` (các giá tr�
 - **Số dòng có trả lời:** 24.943
 - **Lưu ý:** 15 mục, thứ hạng từ 1 đến 15, khớp với số mục trong schema. Với `JobSatPoints_15` ("Khác"), đa số để nguyên hạng 15. `JobSatPoints_11` hỏi mức quan trọng của lương, **không** phải mức lương thực.
 
-| # | Cột | Mục được xếp hạng (EN) | Tiếng Việt |
-|---|---|---|---|
-| 42 | `JobSatPoints_1` | Control over the level of quality in projects | Kiểm soát chất lượng dự án |
-| 43 | `JobSatPoints_2` | Autonomy and trust to manage your own tasks | Tự chủ và được tin tưởng quản lý công việc |
-| 44 | `JobSatPoints_3` | Collaboration and support from a team | Hợp tác và hỗ trợ từ nhóm |
-| 45 | `JobSatPoints_4` | Expert mentors | Có người cố vấn giỏi |
-| 46 | `JobSatPoints_5` | Opportunities to mentor and lead junior-level coworkers | Cơ hội dìu dắt đồng nghiệp trẻ |
-| 47 | `JobSatPoints_6` | Developing specialized expertise | Phát triển chuyên môn sâu |
-| 48 | `JobSatPoints_7` | Solving real-world problems | Giải quyết vấn đề thực tế |
-| 49 | `JobSatPoints_8` | Job stability and career growth with a single employer | Ổn định và thăng tiến ở một công ty |
-| 50 | `JobSatPoints_9` | Innovation through solving challenging and complex problems | Đổi mới qua việc giải bài toán khó, phức tạp |
-| 51 | `JobSatPoints_10` | Working with new technologies and tools | Làm việc với công nghệ / công cụ mới |
-| 52 | `JobSatPoints_11` | Competitive pay and benefits | Lương và phúc lợi cạnh tranh |
-| 53 | `JobSatPoints_13` | Recognition from peers for your work | Được đồng nghiệp công nhận |
-| 54 | `JobSatPoints_14` | Recognition from leadership for your work | Được lãnh đạo công nhận |
-| 55 | `JobSatPoints_15` | Other (please specify): | Lý do khác |
-| 56 | `JobSatPoints_16` | You like your manager | Thích quản lý của mình |
+| #   | Cột               | Mục được xếp hạng (EN)                                      | Tiếng Việt                                   |
+| --- | ----------------- | ----------------------------------------------------------- | -------------------------------------------- |
+| 42  | `JobSatPoints_1`  | Control over the level of quality in projects               | Kiểm soát chất lượng dự án                   |
+| 43  | `JobSatPoints_2`  | Autonomy and trust to manage your own tasks                 | Tự chủ và được tin tưởng quản lý công việc   |
+| 44  | `JobSatPoints_3`  | Collaboration and support from a team                       | Hợp tác và hỗ trợ từ nhóm                    |
+| 45  | `JobSatPoints_4`  | Expert mentors                                              | Có người cố vấn giỏi                         |
+| 46  | `JobSatPoints_5`  | Opportunities to mentor and lead junior-level coworkers     | Cơ hội dìu dắt đồng nghiệp trẻ               |
+| 47  | `JobSatPoints_6`  | Developing specialized expertise                            | Phát triển chuyên môn sâu                    |
+| 48  | `JobSatPoints_7`  | Solving real-world problems                                 | Giải quyết vấn đề thực tế                    |
+| 49  | `JobSatPoints_8`  | Job stability and career growth with a single employer      | Ổn định và thăng tiến ở một công ty          |
+| 50  | `JobSatPoints_9`  | Innovation through solving challenging and complex problems | Đổi mới qua việc giải bài toán khó, phức tạp |
+| 51  | `JobSatPoints_10` | Working with new technologies and tools                     | Làm việc với công nghệ / công cụ mới         |
+| 52  | `JobSatPoints_11` | Competitive pay and benefits                                | Lương và phúc lợi cạnh tranh                 |
+| 53  | `JobSatPoints_13` | Recognition from peers for your work                        | Được đồng nghiệp công nhận                   |
+| 54  | `JobSatPoints_14` | Recognition from leadership for your work                   | Được lãnh đạo công nhận                      |
+| 55  | `JobSatPoints_15` | Other (please specify):                                     | Lý do khác                                   |
+| 56  | `JobSatPoints_16` | You like your manager                                       | Thích quản lý của mình                       |
 
 ### 57. `JobSatPoints_15_TEXT` — Nội dung gõ tay cho mục "Khác" của JobSatPoints
 
@@ -411,6 +411,7 @@ Nguồn: `schema.csv` (lời dẫn câu hỏi) và `results.csv` (các giá tr�
 Mỗi nhóm công nghệ gồm các cột cùng khuôn: `*Choice` (có dùng nhóm này không), `*HaveWorkedWith` (đã dùng), `*WantToWorkWith` (muốn dùng), `*Admired` (được ngưỡng mộ), `*HaveEntry` / `*WantEntry` (gõ tay mục không có trong danh sách). Ba cột `HaveWorkedWith`, `WantToWorkWith`, `Admired` của cùng nhóm **dùng chung một danh sách lựa chọn** (đã kiểm tra bằng dữ liệu).
 
 **Quan hệ đã kiểm tra bằng dữ liệu:**
+
 - `Admired` = giao của `HaveWorkedWith` và `WantToWorkWith`: đúng ở **100% dòng** cho cả 4 nhóm. Tức là mỗi mục "được ngưỡng mộ" là mục người đó đã dùng **và** muốn dùng tiếp. Cột `Admired` do đó **trùng lặp**, suy ra được từ hai cột kia.
 - Nếu `*Choice` = `No` thì `*HaveWorkedWith` luôn trống (100%). Nhưng ô trống ở `HaveWorkedWith` còn đến từ người không được hỏi / bỏ qua phần này (`*Choice` cũng trống) và một số ít chọn `Yes` rồi không chọn mục nào. Vì vậy **NaN ở `HaveWorkedWith` không đồng nghĩa với "không dùng"**.
 
@@ -426,7 +427,7 @@ Mỗi nhóm công nghệ gồm các cột cùng khuôn: `*Choice` (có dùng nh�
 
 ### 66. `LanguageHaveWorkedWith` — Ngôn ngữ đã dùng
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Diễn giải: Danh sách ngôn ngữ bạn đã dùng nhiều trong năm qua.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **42 lựa chọn**
 - **Các lựa chọn:** `JavaScript`; `HTML/CSS`; `SQL`; `Python`; `Bash/Shell (all shells)`; `TypeScript`; `Java`; `C#`; `C++`; `PowerShell`; `C`; `PHP`; `Go`; `Rust`; `Kotlin`; `Lua`; `Assembly`; `Ruby`; `Dart`; `Swift`; `R`; `Groovy`; `Visual Basic (.Net)`; `VBA`; `MATLAB`; `Perl`; `GDScript`; `Elixir`; `Scala`; `Delphi`; `Lisp`; `MicroPython`; `Zig`; `Erlang`; `Fortran`; `Ada`; `F#`; `OCaml`; `Gleam`; `Prolog`; `COBOL`; `Mojo`
@@ -434,14 +435,14 @@ Mỗi nhóm công nghệ gồm các cột cùng khuôn: `*Choice` (có dùng nh�
 
 ### 67. `LanguageWantToWorkWith` — Ngôn ngữ muốn dùng trong năm tới
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Dịch: Danh sách ngôn ngữ bạn muốn dùng trong năm tới.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **42 lựa chọn** (cùng danh sách với `LanguageHaveWorkedWith`)
 - Xem danh sách ở cột `HaveWorkedWith` của nhóm này.
 
 ### 68. `LanguageAdmired` — Ngôn ngữ được ngưỡng mộ
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Dịch: Danh sách ngôn ngữ vừa đã dùng vừa muốn tiếp tục dùng.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **42 lựa chọn** (cùng danh sách)
 - Xem danh sách ở cột `HaveWorkedWith`. Bằng đúng `HaveWorkedWith ∩ WantToWorkWith` ở 100% dòng.
@@ -470,7 +471,7 @@ Mỗi nhóm công nghệ gồm các cột cùng khuôn: `*Choice` (có dùng nh�
 
 ### 72. `DatabaseHaveWorkedWith` — Cơ sở dữ liệu đã dùng
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Diễn giải: Danh sách cơ sở dữ liệu bạn đã dùng nhiều trong năm qua.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **30 lựa chọn**
 - **Các lựa chọn:** `PostgreSQL`; `MySQL`; `SQLite`; `Microsoft SQL Server`; `Redis`; `MongoDB`; `MariaDB`; `Elasticsearch`; `Oracle`; `Dynamodb`; `BigQuery`; `Supabase`; `Cloud Firestore`; `H2`; `Firebase Realtime Database`; `Microsoft Access`; `Cosmos DB`; `Snowflake`; `InfluxDB`; `Databricks SQL`; `DuckDB`; `Cassandra`; `Neo4J`; `Valkey`; `Clickhouse`; `IBM DB2`; `Amazon Redshift`; `Cockroachdb`; `Pocketbase`; `Datomic`
@@ -478,14 +479,14 @@ Mỗi nhóm công nghệ gồm các cột cùng khuôn: `*Choice` (có dùng nh�
 
 ### 73. `DatabaseWantToWorkWith` — Cơ sở dữ liệu muốn dùng trong năm tới
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Dịch: Danh sách cơ sở dữ liệu bạn muốn dùng trong năm tới.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **30 lựa chọn** (cùng danh sách với `DatabaseHaveWorkedWith`)
 - Xem danh sách ở cột `HaveWorkedWith` của nhóm này.
 
 ### 74. `DatabaseAdmired` — Cơ sở dữ liệu được ngưỡng mộ
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Dịch: Danh sách cơ sở dữ liệu vừa đã dùng vừa muốn tiếp tục dùng.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **30 lựa chọn** (cùng danh sách)
 - Xem danh sách ở cột `HaveWorkedWith`. Bằng đúng `HaveWorkedWith ∩ WantToWorkWith` ở 100% dòng.
@@ -514,7 +515,7 @@ Mỗi nhóm công nghệ gồm các cột cùng khuôn: `*Choice` (có dùng nh�
 
 ### 78. `PlatformHaveWorkedWith` — Nền tảng / công cụ đã dùng
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Diễn giải: Danh sách nền tảng / công cụ bạn đã dùng nhiều trong năm qua.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **42 lựa chọn**
 - **Các lựa chọn:** `Docker`; `npm`; `Amazon Web Services (AWS)`; `Pip`; `Kubernetes`; `Microsoft Azure`; `Homebrew`; `Vite`; `Google Cloud`; `Make`; `Yarn`; `Cloudflare`; `NuGet`; `APT`; `Webpack`; `Terraform`; `Maven (build tool)`; `Gradle`; `Cargo`; `pnpm`; `Firebase`; `Prometheus`; `Ansible`; `Podman`; `Chocolatey`; `Composer`; `MSBuild`; `Digital Ocean`; `Vercel`; `Poetry`; `Datadog`; `Pacman`; `Netlify`; `Bun`; `Supabase`; `Heroku`; `Ninja`; `Splunk`; `New Relic`; `Railway`; `IBM Cloud`; `Yandex Cloud`
@@ -522,14 +523,14 @@ Mỗi nhóm công nghệ gồm các cột cùng khuôn: `*Choice` (có dùng nh�
 
 ### 79. `PlatformWantToWorkWith` — Nền tảng / công cụ muốn dùng trong năm tới
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Dịch: Danh sách nền tảng / công cụ bạn muốn dùng trong năm tới.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **42 lựa chọn** (cùng danh sách với `PlatformHaveWorkedWith`)
 - Xem danh sách ở cột `HaveWorkedWith` của nhóm này.
 
 ### 80. `PlatformAdmired` — Nền tảng / công cụ được ngưỡng mộ
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Dịch: Danh sách nền tảng / công cụ vừa đã dùng vừa muốn tiếp tục dùng.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **42 lựa chọn** (cùng danh sách)
 - Xem danh sách ở cột `HaveWorkedWith`. Bằng đúng `HaveWorkedWith ∩ WantToWorkWith` ở 100% dòng.
@@ -558,21 +559,21 @@ Mỗi nhóm công nghệ gồm các cột cùng khuôn: `*Choice` (có dùng nh�
 
 ### 84. `WebframeHaveWorkedWith` — Web framework đã dùng
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Diễn giải: Danh sách web framework / công nghệ web bạn đã dùng trong năm qua.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **28 lựa chọn**
 - **Các lựa chọn:** `Node.js`; `React`; `jQuery`; `Next.js`; `Express`; `ASP.NET Core`; `Angular`; `Vue.js`; `FastAPI`; `Spring Boot`; `Flask`; `ASP.NET`; `WordPress`; `Django`; `Laravel`; `AngularJS`; `Svelte`; `Blazor`; `NestJS`; `Ruby on Rails`; `Astro`; `Deno`; `Symfony`; `Nuxt.js`; `Fastify`; `Axum`; `Phoenix`; `Drupal`
 
 ### 85. `WebframeWantToWorkWith` — Web framework muốn dùng trong năm tới
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Dịch: Danh sách web framework bạn muốn dùng trong năm tới.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **28 lựa chọn** (cùng danh sách)
 - Xem danh sách ở cột `WebframeHaveWorkedWith`.
 
 ### 86. `WebframeAdmired` — Web framework được ngưỡng mộ
 
-- **Lời dẫn (schema):** *(không có trong schema.csv)*
+- **Lời dẫn (schema):** _(không có trong schema.csv)_
   - Dịch: Danh sách web framework vừa đã dùng vừa muốn tiếp tục dùng.
 - **Kiểu:** chọn **nhiều**, nối bằng `;` · **28 lựa chọn** (cùng danh sách)
 - Xem danh sách ở cột `WebframeHaveWorkedWith`. Bằng đúng `HaveWorkedWith ∩ WantToWorkWith` ở 100% dòng.

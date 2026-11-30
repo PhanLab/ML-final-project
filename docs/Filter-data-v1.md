@@ -8,6 +8,11 @@
 
 - Xóa các cột trong đề xuất.
 - Xóa 2 cột: Currency và CompTotal (Lương và loại tiền tệ) do đã có cột ConvertedCompYearly ở cuối (Đã chuyển sang USD).
+  > B/s
+- Xóa OpSysPersonal use:
+  - OS dùng cho CV quan trọng hơn OS cho cá nhân, đã có cột `OpSysProfessional use` rồi nên bỏ cột này.
+  - `OpSysPersonal use` chứa nhiều nhiễu: HĐH Android, IOS, iPad
+  - 2 cột trùng thông tin nhiều.
 
 2. Xóa NaN cột ConvertedCompYearly, lọc Developer, lọc Employed. (File 2)
 3. Lọc outlier cột ConvertedCompYearly
