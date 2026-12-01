@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "aliases": {
+    "LanguageHaveWorkedWith": {},
+    "DatabaseHaveWorkedWith": {},
+    "PlatformHaveWorkedWith": {},
+    "WebframeHaveWorkedWith": {},
+    "DevEnvsHaveWorkedWith": {},
+    "OpSysPersonal use": {},
+    "OpSysProfessional use": {},
+    "OfficeStackAsyncHaveWorkedWith": {},
+    "AIModelsHaveWorkedWith": {},
+    "AISelect": {},
+    "AIAgents": {}
+  },
+  "encoding": {
+    "multi_select": "multi_hot",
+    "single_select": "one_hot",
+    "ordinal_columns": [],
+    "empty_list": "all_zero",
+    "missing": "preserve_nan",
+    "unknown_category": "error_and_review"
+  },
+  "display_labels": {
+    "LanguageHaveWorkedWith": {
+      "Bash/Shell (all shells)": "Bash/Shell"
+    },
+    "DatabaseHaveWorkedWith": {
+      "Microsoft SQL Server": "MS SQL Server"
+    },
+    "PlatformHaveWorkedWith": {
+      "Amazon Web Services (AWS)": "AWS",
+      "Maven (build tool)": "Maven (build)"
+    },
+    "WebframeHaveWorkedWith": {},
+    "DevEnvsHaveWorkedWith": {
+      "Visual Studio Code": "VS Code",
+      "Jupyter Notebook/JupyterLab": "Jupyter Notebook/Lab",
+      "Cline and/or Roo": "Cline/Roo"
+    },
+    "OpSysPersonal use": {
+      "Windows Subsystem for Linux (WSL)": "WSL"
+    },
+    "OpSysProfessional use": {
+      "Windows Subsystem for Linux (WSL)": "WSL"
+    },
+    "OfficeStackAsyncHaveWorkedWith": {
+      "Stack Overflow for Teams": "SO for Teams",
+      "Lucid (includes Lucidchart)": "Lucid"
+    },
+    "AIModelsHaveWorkedWith": {
+      "Alibaba Cloud Qwen models": "Alibaba Qwen",
+      "Amazon Titan models": "Amazon Titan",
+      "Anthropic: Claude Sonnet": "Claude Sonnet",
+      "Cohere: Command A": "Cohere Command A",
+      "DeepSeek (R- Reasoning models)": "DeepSeek R (reasoning)",
+      "DeepSeek (V- General purpose models)": "DeepSeek V (general)",
+      "Gemini (Flash general purpose models)": "Gemini Flash (general)",
+      "Gemini (Pro Reasoning models)": "Gemini Pro (reasoning)",
+      "Meta Llama (all models)": "Meta Llama",
+      "Microsoft Phi-4 models": "Microsoft Phi-4",
+      "Mistral AI models": "Mistral",
+      "openAI GPT (chatbot models)": "OpenAI GPT",
+      "openAI Image generating models": "OpenAI Image",
+      "openAI Reasoning models": "OpenAI Reasoning",
+      "Perplexity Sonar models": "Perplexity Sonar",
+      "Reka (Flash 3 or other Reka models)": "Reka Flash/Other",
+      "X Grok models": "X Grok"
+    },
+    "AISelect": {
+      "Yes, I use AI tools daily": "AI tools: daily",
+      "Yes, I use AI tools weekly": "AI tools: weekly",
+      "Yes, I use AI tools monthly or infrequently": "AI tools: monthly/infrequent",
+      "No, and I don't plan to": "No: no plan",
+      "No, but I plan to soon": "No: plan soon"
+    },
+    "AIAgents": {
+      "No, and I don't plan to": "Agents: no plan",
+      "No, but I plan to": "Agents: plan",
+      "No, I use AI exclusively in copilot/autocomplete mode": "Copilot/autocomplete only",
+      "Yes, I use AI agents at work daily": "Agents: daily",
+      "Yes, I use AI agents at work weekly": "Agents: weekly",
+      "Yes, I use AI agents at work monthly or infrequently": "Agents: monthly/infrequent"
+    }
+  }
+}
