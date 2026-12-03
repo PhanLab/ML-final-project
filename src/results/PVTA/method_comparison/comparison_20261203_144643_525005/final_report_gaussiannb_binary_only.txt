@@ -1,0 +1,13 @@
+Candidate: GaussianNB_binary_only
+Fit seconds: 0.065102
+Feature count: 128
+
+              precision    recall  f1-score   support
+
+        Thấp     0.6924    0.7703    0.7293      1598
+  Trung bình     0.5640    0.2098    0.3058      1597
+         Cao     0.5674    0.8597    0.6836      1597
+
+    accuracy                         0.6133      4792
+   macro avg     0.6079    0.6133    0.5729      4792
+weighted avg     0.6079    0.6133    0.5729      4792

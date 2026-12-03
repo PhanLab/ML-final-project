@@ -1,0 +1,13 @@
+Candidate: BernoulliNB_binary_only
+Fit seconds: 0.108401
+Feature count: 128
+
+              precision    recall  f1-score   support
+
+        Thấp     0.7225    0.7103    0.7163      1598
+  Trung bình     0.5477    0.5429    0.5453      1597
+         Cao     0.6954    0.7132    0.7042      1597
+
+    accuracy                         0.6555      4792
+   macro avg     0.6552    0.6555    0.6553      4792
+weighted avg     0.6552    0.6555    0.6553      4792

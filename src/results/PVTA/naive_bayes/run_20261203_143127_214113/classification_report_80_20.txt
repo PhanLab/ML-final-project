@@ -1,0 +1,14 @@
+GaussianNB | Train 80% / Test 20%
+Số dòng train: 12778; số dòng test: 3195; số đặc trưng: 144
+Thời gian huấn luyện (giây): 0.135060
+Thời gian dự đoán (giây): 0.037871
+
+              precision    recall  f1-score   support
+
+        Thấp     0.6840    0.7655    0.7224      1066
+  Trung bình     0.5878    0.2171    0.3171      1064
+         Cao     0.5668    0.8563    0.6821      1065
+
+    accuracy                         0.6131      3195
+   macro avg     0.6129    0.6130    0.5739      3195
+weighted avg     0.6129    0.6131    0.5740      3195

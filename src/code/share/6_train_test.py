@@ -8,7 +8,7 @@ df = pd.read_csv("./src/datasets/processed_data.csv")
 X = df.drop(columns=["Salary_Class"])
 y = df["Salary_Class"]
 
-# 2. Chia tập Train / Test (80% / 20%) giữ nguyên tỷ lệ 3 lớp lương (stratify=y)
+# 2. Chia tập Train / Test (70% / 30%) giữ nguyên tỷ lệ 3 lớp lương (stratify=y)
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.3, random_state=42, stratify=y
 )

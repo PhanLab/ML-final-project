@@ -1,0 +1,11 @@
+Fixed target: Salary_Class from processed_data.csv; target and 70:30 membership are unchanged.
+Outer split: existing 70:30, verified against saved CSV; seed 42 and stratify=y reproduce membership.
+Internal validation: 5-fold stratified CV, shuffle=True, random_state=42.
+GaussianNB and BernoulliNB are reference candidates; CategoricalNB is discretized with KBinsDiscretizer(5 bins, quantile strategy, ordinal encoding, subsample=None).
+KBinsDiscretizer is fitted independently inside each CV training fold; holdout bin edges are fitted on outer training only.
+128 binary features are retained as categories {0,1}; the other 16 ordinal/count features are quantile-binned using train-only edges.
+CategoricalNB(alpha=1.0); min_categories is set per feature to 2 for binary features and the fitted number of bins for binned features.
+All three predeclared models are evaluated on holdout after CV; model preference is based on CV macro F1, not holdout scores.
+Inherited leakage remains: shared preprocessing already created Salary_Class and some vocabularies/thresholds before split.
+Python: 3.12.3
+scikit-learn: 1.4.1.post1

@@ -1,0 +1,11 @@
+Fixed dataset target: Salary_Class from processed_data.csv; no target recomputation in this experiment.
+Outer split: the pre-existing 70:30 membership, verified by train_test_split(test_size=0.3, random_state=42, stratify=y).
+Internal validation: 5-fold StratifiedKFold(shuffle=True, random_state=42); same fold membership for every candidate.
+Selection metric: mean cross-validated macro F1; accuracy used only as tie-breaker.
+Selected candidate: BernoulliNB_binary_only.
+After CV selection, the holdout test was evaluated for the pre-registered current GaussianNB baseline, matched-feature GaussianNB/BernoulliNB controls, and the selected candidate (duplicates removed).
+The current processed_data already contains encodings and Salary_Class thresholds computed before the split in shared preprocessing; this inherited leakage cannot be removed while holding the existing target fixed.
+All new imputers and RemoteWork/ordinal encodings in this comparison were fit on each CV training fold or the full outer training split only.
+NB estimators use scikit-learn defaults; no classifier random_state is used because these estimators are deterministic.
+Python: 3.12.3
+scikit-learn: 1.4.1.post1

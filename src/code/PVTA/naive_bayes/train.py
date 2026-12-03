@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import platform
 import time
+from datetime import datetime
 from pathlib import Path
 
 import matplotlib
@@ -10,6 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.metrics import (
     ConfusionMatrixDisplay,
     accuracy_score,
@@ -22,7 +25,7 @@ from sklearn.naive_bayes import GaussianNB
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 DATASET_ROOT = PROJECT_ROOT / "src" / "datasets"
-RESULTS_DIR = PROJECT_ROOT / "src" / "results" / "PVTA" / "naive_bayes"
+RESULTS_ROOT = PROJECT_ROOT / "src" / "results" / "PVTA" / "naive_bayes"
 CLASS_LABELS = [0, 1, 2]
 CLASS_NAMES = ["Thấp", "Trung bình", "Cao"]
 EXPERIMENTS = [
@@ -72,7 +75,12 @@ def load_experiment(folder_name: str, train_percent: int, test_percent: int):
     return X_train, X_test, y_train, y_test
 
 
-def run_experiment(folder_name: str, train_percent: int, test_percent: int) -> dict:
+def run_experiment(
+    folder_name: str,
+    train_percent: int,
+    test_percent: int,
+    results_dir: Path,
+) -> dict:
     X_train, X_test, y_train, y_test = load_experiment(
         folder_name, train_percent, test_percent
     )
@@ -113,9 +121,14 @@ def run_experiment(folder_name: str, train_percent: int, test_percent: int) -> d
         f"Thời gian dự đoán (giây): {predict_seconds:.6f}\n\n"
         f"{report}"
     )
-    (RESULTS_DIR / f"classification_report_{suffix}.txt").write_text(
+    (results_dir / f"classification_report_{suffix}.txt").write_text(
         report_text, encoding="utf-8"
     )
+    pd.DataFrame(
+        matrix,
+        index=[f"Actual_{name}" for name in CLASS_NAMES],
+        columns=[f"Predicted_{name}" for name in CLASS_NAMES],
+    ).to_csv(results_dir / f"confusion_matrix_{suffix}.csv", index_label="actual")
 
     display = ConfusionMatrixDisplay(
         confusion_matrix=matrix,
@@ -127,7 +140,7 @@ def run_experiment(folder_name: str, train_percent: int, test_percent: int) -> d
     display.ax_.set_ylabel("Actual class")
     display.figure_.tight_layout()
     display.figure_.savefig(
-        RESULTS_DIR / f"confusion_matrix_{suffix}.png", dpi=160
+        results_dir / f"confusion_matrix_{suffix}.png", dpi=160
     )
     plt.close(display.figure_)
 
@@ -149,15 +162,36 @@ def run_experiment(folder_name: str, train_percent: int, test_percent: int) -> d
 
 
 def main() -> None:
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    RESULTS_ROOT.mkdir(parents=True, exist_ok=True)
+    run_dir = RESULTS_ROOT / datetime.now().strftime("run_%Y%m%d_%H%M%S_%f")
+    run_dir.mkdir()
     results = [
-        run_experiment(folder, train_percent, test_percent)
+        run_experiment(folder, train_percent, test_percent, run_dir)
         for folder, train_percent, test_percent in EXPERIMENTS
     ]
     summary = pd.DataFrame(results)
-    summary.to_csv(RESULTS_DIR / "metrics_summary.csv", index=False)
+    summary.to_csv(run_dir / "metrics_summary.csv", index=False)
+    (run_dir / "run_info.txt").write_text(
+        "\n".join(
+            [
+                "Classifier: sklearn.naive_bayes.GaussianNB",
+                "Parameters: priors=None, var_smoothing=1e-9 (scikit-learn defaults)",
+                "Classifier random_state: not applicable; GaussianNB is deterministic.",
+                "Input splits: existing CSV files; this run did not split or resample data.",
+                "Split seed provenance: read-only reconstruction with random_state=42 and stratify=y exactly reproduces X and y for all three saved ratios; "
+                "the tracked 6_train_test.py directly documents/generates only 70:30, so historical generator code for 60:40 and 80:20 is not present.",
+                "Feature scaling: none.",
+                "Feature selection: none.",
+                "Test-set tuning: none.",
+                f"Python: {platform.python_version()}",
+                f"scikit-learn: {sklearn.__version__}",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     print(summary.to_string(index=False, float_format=lambda value: f"{value:.6f}"))
-    print(f"\nKết quả đã lưu tại: {RESULTS_DIR.relative_to(PROJECT_ROOT)}")
+    print(f"\nKết quả đã lưu tại: {run_dir.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":

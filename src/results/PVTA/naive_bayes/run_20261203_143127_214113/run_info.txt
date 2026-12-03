@@ -1,0 +1,11 @@
+Classifier: sklearn.naive_bayes.GaussianNB
+Parameters: priors=None, var_smoothing=1e-9 (scikit-learn defaults)
+Classifier random_state: not applicable; GaussianNB is deterministic.
+Input splits: existing CSV files; this run did not split or resample data.
+Split seed provenance: 6_train_test.py specifies random_state=42 for 70:30; the current repository does not establish the seed used to create 60:40 or 80:20.
+Later read-only verification: random_state=42 with stratify=y and the existing preprocessing exactly reproduces X and y for the saved 60:40 and 80:20 files as well; their original generator command was not preserved in Git.
+Feature scaling: none.
+Feature selection: none.
+Test-set tuning: none.
+Python: 3.12.3
+scikit-learn: 1.4.1.post1
